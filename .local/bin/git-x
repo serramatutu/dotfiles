@@ -113,6 +113,17 @@ case "$1" in
         git log --follow --format=%an -- "$path" | sort | uniq -c | sort -nr
         ;;
 
+    "sign-all")
+        default_main="main"
+        if git rev-parse master > /dev/null 2>&1 ; then
+            default_main="master"
+        fi
+        shift
+        main="${1:-$default_main}"
+
+        git rebase -i --no-autosquash --exec 'git commit --amend --no-edit -S' "$main"
+        ;;
+
     "help")
         man git-x
         ;;
